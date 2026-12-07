@@ -438,6 +438,8 @@ export function InflationSimulator({
                     <AreaChart
                       data={chartData}
                       margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+                      // D-334: recharts 3 makes the chart focusable by default; the accessible alternative is "Ver como tabla".
+                      accessibilityLayer={false}
                     >
                       <CartesianGrid
                         vertical={false}

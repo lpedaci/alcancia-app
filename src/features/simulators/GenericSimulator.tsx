@@ -70,7 +70,8 @@ function tickFormatter(currency: SimChart['currency']) {
 export function Chart({ chart }: { chart: SimChart }) {
   const format = tickFormatter(chart.currency);
   const colors = ['var(--chart-1)', 'var(--chart-2)'];
-  const common = { data: chart.data, margin: { top: 8, right: 8, bottom: 0, left: 0 } };
+  // D-334: recharts 3 makes the chart focusable by default; the accessible alternative is "Ver como tabla".
+  const common = { data: chart.data, margin: { top: 8, right: 8, bottom: 0, left: 0 }, accessibilityLayer: false };
   const axes = (
     <>
       <CartesianGrid vertical={false} stroke="var(--md-sys-color-outline-variant)" />
